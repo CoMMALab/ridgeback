@@ -1,0 +1,29 @@
+<launch>
+  <!--
+    Visualize the base Ridgeback or a Ridgeback manipulation variant.
+
+    Example:
+      roslaunch ridgeback_description view_robot.launch \
+        urdf_extras:=$(rospack find ridgeback_franka_description)/urdf/ridgeback_dual_panda_description.urdf.xacro
+  -->
+  <arg name="config" default="empty" />
+  <arg name="urdf_extras"
+       default="$(find ridgeback_description)/urdf/empty.urdf" />
+  <arg name="use_gui" default="true" />
+  <arg name="use_rviz" default="true" />
+  <arg name="rviz_config"
+       default="$(find ridgeback_description)/rviz/description.rviz" />
+
+  <include file="$(find ridgeback_description)/launch/description.launch">
+    <arg name="config" value="$(arg config)" />
+    <arg name="urdf_extras" value="$(arg urdf_extras)" />
+  </include>
+
+  <node name="joint_state_publisher" pkg="joint_state_publisher"
+        type="joint_state_publisher" unless="$(arg use_gui)" output="screen" />
+  <node name="joint_state_publisher" pkg="joint_state_publisher_gui"
+        type="joint_state_publisher_gui" if="$(arg use_gui)" output="screen" />
+
+  <node name="rviz" pkg="rviz" type="rviz" if="$(arg use_rviz)"
+        args="-d $(arg rviz_config)" output="screen" />
+</launch>

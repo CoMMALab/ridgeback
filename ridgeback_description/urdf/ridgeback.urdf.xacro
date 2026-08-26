@@ -1,5 +1,11 @@
 <?xml version="1.0"?>
 <robot name="ridgeback" xmlns:xacro="http://ros.org/wiki/xacro">
+  <!-- A manipulation/accessory xacro may be supplied directly by a launch file.
+       Keep the environment variable as the default for backwards compatibility
+       with the existing setup_*_envar scripts. -->
+  <xacro:arg name="urdf_extras"
+             default="$(optenv RIDGEBACK_URDF_EXTRAS empty.urdf)" />
+
   <xacro:property name="PI" value="3.1415926535897931" />
 
   <xacro:property name="wheel_radius" value="0.0759" />
@@ -328,5 +334,5 @@
   <xacro:include filename="$(find ridgeback_description)/urdf/accessories.urdf.xacro" />
 
   <!-- Optional custom includes. -->
-  <xacro:include filename="$(optenv RIDGEBACK_URDF_EXTRAS empty.urdf)" />
+  <xacro:include filename="$(arg urdf_extras)" />
 </robot>

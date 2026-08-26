@@ -1,10 +1,13 @@
 <launch>
   <arg name="config" default="$(optenv RIDGEBACK_CONFIG empty)" />
+  <arg name="urdf_extras"
+       default="$(optenv RIDGEBACK_URDF_EXTRAS empty.urdf)" />
 
   <param name="robot_description"
          command="$(find ridgeback_description)/scripts/env_run
                   $(find ridgeback_description)/urdf/configs/$(arg config)
                   $(find xacro)/xacro $(find ridgeback_description)/urdf/ridgeback.urdf.xacro
-                  --inorder " />
-  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" />
+                  urdf_extras:=$(arg urdf_extras)" />
+  <node name="robot_state_publisher" pkg="robot_state_publisher"
+        type="robot_state_publisher" output="screen" />
 </launch>

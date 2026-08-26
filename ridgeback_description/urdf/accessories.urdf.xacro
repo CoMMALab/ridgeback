@@ -10,8 +10,26 @@
     ridgeback_base/launch/base.launch
   -->
 
-  <xacro:include filename="$(find ridgeback_description)/urdf/accessories/sick_lms1xx_mount.urdf.xacro" />
-  <xacro:include filename="$(find ridgeback_description)/urdf/accessories/sick_s300_mount.urdf.xacro" />
+  <!-- The SICK mount xacros depend on the external lms1xx package. Load them
+       only when that sensor is enabled so base/manipulation-only descriptions
+       do not require an unused laser driver package. -->
+  <xacro:if value="$(optenv RIDGEBACK_FRONT_SICK_LASER 0)">
+    <xacro:include filename="$(find ridgeback_description)/urdf/accessories/sick_lms1xx_mount.urdf.xacro" />
+  </xacro:if>
+  <xacro:unless value="$(optenv RIDGEBACK_FRONT_SICK_LASER 0)">
+    <xacro:if value="$(optenv RIDGEBACK_REAR_SICK_LASER 0)">
+      <xacro:include filename="$(find ridgeback_description)/urdf/accessories/sick_lms1xx_mount.urdf.xacro" />
+    </xacro:if>
+  </xacro:unless>
+
+  <xacro:if value="$(optenv RIDGEBACK_FRONT_S300_LASER 0)">
+    <xacro:include filename="$(find ridgeback_description)/urdf/accessories/sick_s300_mount.urdf.xacro" />
+  </xacro:if>
+  <xacro:unless value="$(optenv RIDGEBACK_FRONT_S300_LASER 0)">
+    <xacro:if value="$(optenv RIDGEBACK_REAR_S300_LASER 0)">
+      <xacro:include filename="$(find ridgeback_description)/urdf/accessories/sick_s300_mount.urdf.xacro" />
+    </xacro:if>
+  </xacro:unless>
   <xacro:include filename="$(find ridgeback_description)/urdf/accessories/hokuyo_ust-10lx_mount.urdf.xacro" />
 
   <!-- If enabled, generate the front HOKUYO UST-10LX LASER payload. -->
